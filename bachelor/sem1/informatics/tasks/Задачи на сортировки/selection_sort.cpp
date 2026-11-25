@@ -5,20 +5,23 @@ using namespace std;
 
 void selection_sort(int arr[], int size)
 {
+    bool flag;
     int minIndex, temp;
     for (int i = 0; i < size - 1; i++)
     {
         minIndex = i;
+        flag = false;
 
         for(int k = i; k < size; k++)
         {
             if (arr[k] < arr[minIndex])
             {
                 minIndex = k;
+                flag = true;
             }
         }
 
-        if (minIndex != i)
+        if (flag)
         {
             temp = arr[i];
             arr[i] = arr[minIndex];

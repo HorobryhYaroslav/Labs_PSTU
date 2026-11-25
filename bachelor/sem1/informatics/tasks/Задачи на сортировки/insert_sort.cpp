@@ -5,15 +5,18 @@ using namespace std;
 
 void insert_sort(int arr[], int size)
 {
+    bool flag;
     for(int i = 1; i < size; i++)
     {
         int key = arr[i];
         int j = i - 1;
+        flag = j >= 0 && arr[j] > key;
 
-        while (j >= 0 && arr[j] > key)
+        while (flag)
         {
             arr[j + 1] = arr[j];
             j--;
+            flag = j >= 0 && arr[j] > key;
         }
         arr[j + 1] = key;
     }
